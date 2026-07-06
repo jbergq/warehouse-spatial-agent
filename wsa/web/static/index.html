@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Warehouse Spatial Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- ─────────────────────────────── Header ─────────────────────────────── -->
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">▦</span>
+        <h1>Warehouse Spatial Agent</h1>
+      </div>
+      <p class="tagline">
+        Ask spatial questions about a 3-D warehouse, or point at any object in a
+        walkthrough and let the agent reason about it.
+      </p>
+    </div>
+  </header>
+
+  <!-- Connection banner: shown only when the Claude agent backend is unavailable. -->
+  <div id="conn-banner" class="conn-banner wrap" role="status" hidden></div>
+
+  <main class="wrap">
+    <!-- Example presets: each one just fills the controls below; not a separate mode. -->
+    <section class="examples-section">
+      <div class="examples-head">
+        <span class="examples-title">Example presets</span>
+        <span class="examples-hint">one-click presets that fill the controls below</span>
+      </div>
+      <div class="examples" id="examples"></div>
+    </section>
+
+    <section class="view">
+      <div class="layout">
+        <!-- inputs column: header + the controls card -->
+        <div class="input-col">
+          <div class="col-head">Inputs</div>
+          <div class="controls card">
+          <div class="row">
+            <label class="field">
+              <span class="field-label">Scene</span>
+              <select id="point-scene"></select>
+            </label>
+            <label class="field">
+              <span class="field-label">Walkthrough</span>
+              <select id="point-walk"></select>
+            </label>
+          </div>
+
+          <p class="hint">
+            Two ways to ask: type a general question about the warehouse below, or
+            play the walkthrough, click an object to point at it, then ask about
+            that specific object. Clicking pauses the video and resolves the object
+            under your cursor.
+          </p>
+
+          <!-- video stage: video + pixel-accurate canvas overlay -->
+          <div id="stage" class="stage">
+            <video id="video" playsinline preload="metadata"></video>
+            <canvas id="overlay" class="overlay"></canvas>
+          </div>
+
+          <!-- external player controls: the canvas overlay sits on top of the video to
+               capture object clicks, so the native <video controls> are unreachable, so
+               drive playback from these HTML elements instead. -->
+          <div class="vcontrols">
+            <button id="vplay" class="btn btn-ghost" type="button" disabled>Play</button>
+            <input id="vscrub" class="vscrub" type="range" min="0" max="1000" value="0"
+                   step="1" disabled aria-label="Seek" />
+            <span id="vtime" class="vtime">0:00 / 0:00</span>
+          </div>
+
+          <div class="status-line">
+            <span id="point-status" class="status">No object selected yet.</span>
+            <button id="next-candidate" class="btn btn-ghost" hidden>
+              Next candidate
+            </button>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Ask about the warehouse (or the selected object)</span>
+            <input id="point-prompt" type="text"
+              placeholder="e.g. Is this pallet pickable right now?" disabled />
+          </label>
+
+          <button id="point-btn" class="btn btn-primary" disabled>
+            Ask the agent
+          </button>
+          </div>
+        </div>
+
+        <!-- results column: Result | Reasoning trace, one pane shown at a time (live run shows the
+             trace as it streams, then switches to Result when done; tabs let you switch back). -->
+        <div class="results">
+          <div class="result-tabs" role="tablist">
+            <button type="button" class="result-tab is-active" id="tab-result" data-pane="result"
+                    role="tab">Result</button>
+            <button type="button" class="result-tab" id="tab-trace" data-pane="trace"
+                    role="tab">Reasoning trace</button>
+          </div>
+          <div class="result-pane" id="pane-result">
+            <div id="point-answer" class="answer" hidden></div>
+            <div id="point-plan"></div>
+          </div>
+          <div class="result-pane" id="pane-trace" hidden>
+            <div id="point-trace" class="trace"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>warehouse-spatial-agent · spatial reasoning over walkthrough video</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

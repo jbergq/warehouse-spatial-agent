@@ -1,0 +1,37 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Dataset slices (downloaded) and generated visualizations.
+# Root-anchored, no trailing slash, so a SYMLINK named data/outputs (e.g. a worktree
+# linking to the main checkout's data) is ignored too — a trailing-slash pattern only
+# matches directories and would let such a symlink be committed by accident.
+/data
+/outputs
+/eval-logs
+
+# Private planning / handover docs (not for publication; only README ships)
+PLAN.md
+HANDOVER.md
+docs
+DATA_NOTES.md
+notes/
+
+# Local editor + Claude Code instructions (personal, not shared)
+CLAUDE.md
+.out-of-code-insights/
+
+# VQA / view caches and subagent-driven-development scratch
+cache/
+.superpowers/
+
+# Demo GIF + MP4 are heavy (7 MB / 2.6 MB); only the smaller WebP ships (regenerate via scripts/make_demo.py)
+assets/demo.gif
+assets/demo.mp4

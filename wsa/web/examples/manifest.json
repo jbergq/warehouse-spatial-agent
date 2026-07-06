@@ -1,0 +1,32 @@
+[
+  {
+    "id": "retrieve-buried",
+    "label": "Retrieve a buried pallet",
+    "detail": "Buried under a 3-unit stack: the agent offloads the blockers, picks it, then rebuilds the column.",
+    "scene": "scene01",
+    "walk": "001",
+    "frame": 74,
+    "obj_id": "obj_005131",
+    "prompt": "Retrieve this pallet"
+  },
+  {
+    "id": "retrieve-flank",
+    "label": "Retrieve a flank-blocked pallet",
+    "detail": "Blocked on both short sides: the agent clears one flank, picks the pallet, then re-slots.",
+    "scene": "scene02",
+    "walk": "002",
+    "frame": 188,
+    "obj_id": "obj_004793",
+    "prompt": "Retrieve this pallet"
+  },
+  {
+    "id": "plan-route",
+    "label": "Plan a route by landmarks",
+    "detail": "Ask for a path relative to objects (right of the blue bin, left of the white box); the agent plans it and draws it from the camera and on the map.",
+    "scene": "scene10",
+    "walk": "001",
+    "frame": 138,
+    "obj_id": null,
+    "prompt": "Plan a route on the right side of the blue bin on the floor, and the left side of the white box, from the camera's perspective"
+  }
+]

@@ -1,0 +1,42 @@
+[project]
+name = "warehouse-spatial-agent"
+version = "0.1.0"
+description = "A spatial-reasoning agent (Claude SDK, code-as-action) over a composable, temporal Scene API for warehouse scans."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.2.110",
+    "fastapi>=0.110",
+    "huggingface-hub>=1.20.1",
+    "numpy>=2.4.6",
+    "opencv-python>=4.13.0.92",
+    "pyyaml>=6.0.3",
+    "uvicorn>=0.29",
+]
+
+[project.scripts]
+wsa-web = "wsa.web.server:main"
+evals = "evals.core.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["wsa*", "evals*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.15.18",
+    "pillow>=10",       # demo-animation generator (scripts/make_demo.py) only
+    "matplotlib>=3.8",  # OOD-check plots (scripts/ood_check.py) only
+]
